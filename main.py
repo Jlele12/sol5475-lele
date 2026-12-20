@@ -45,10 +45,10 @@ def equity(state):
 
 def on_batch(state, batch):
     global bars_seen
-    for bar in batch.bars:
-        closes[bar.symbol] = bar.c
-        seq = hist.setdefault(bar.symbol, [])
-        seq.append(bar.c)
+    for bar in batch["bars"]:
+        closes[bar["symbol"]] = bar["c"]
+        seq = hist.setdefault(bar["symbol"], [])
+        seq.append(bar["c"])
         del seq[:-LOOKBACK]
     if state.warming_up:
         return None
