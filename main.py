@@ -84,7 +84,7 @@ def on_batch(state, batch):
                         continue
                     if len(held) + len(buys) >= MAX_POS:
                         continue
-                    depth = int(state.depth_at(sym))
+                    depth = min(int(d) for d in state.depth_at(sym))
                     cap = int(min(equity(state) * WEIGHT, depth * DEPTH_FRACTION))
                     if cap > 1_000_000:
                         buys.append({"side": "buy", "symbol": sym,
